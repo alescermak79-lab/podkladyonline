@@ -11,8 +11,12 @@
   const PRODUKTY = NASTAVENI.produkty || [], kc = n => n.toLocaleString("cs-CZ").replace(/\s/g, "\u00a0") + "\u00a0Kč";
   const el = (t, o = {}, ...d) => { const e = Object.assign(document.createElement(t), o); e.append(...d); return e; };
   const vybrane = () => [...$("vyber").querySelectorAll("input:checked")].map(i => i.value);
+  const cenaCelkem = () => {
+    const v = vybrane(), vse = NASTAVENI.komplet && PRODUKTY.every(p => p.stav === "objednat" && v.includes(p.id));
+    return vse ? NASTAVENI.komplet : PRODUKTY.filter(p => v.includes(p.id)).reduce((a, p) => a + p.cena, 0);
+  };
   const prepocti = () => {
-    const s = PRODUKTY.filter(p => vybrane().includes(p.id)).reduce((a, p) => a + p.cena, 0);
+    const s = cenaCelkem();
     $("celkem").textContent = s ? kc(s) + " včetně DPH." : "Vyberte aspoň jeden dokument.";
   };
   if (PRODUKTY.length) {
@@ -27,6 +31,12 @@
       const i = el("input", { type: "checkbox", value: p.id, disabled: !lze, checked: lze && (drive.length ? drive.includes(p.id) : jde.length === 1 || p.id === "svp") });
       $("vyber").append(el("label", { className: "souhlas" + (lze ? "" : " brzy") }, i, el("span", {}, el("b", { textContent: p.nazev }), lze ? " " + kc(p.cena) : " (chystáme)")));
     });
+    if (NASTAVENI.komplet) {
+      const vse = PRODUKTY.every(p => p.stav === "objednat");
+      $("cenik").append(el("li", {}, el("div", {}, el("b", { textContent: "Všechny dokumenty dohromady" }),
+        el("small", { textContent: vse ? "výhodněji než jednotlivě" : "výhodněji než jednotlivě, až bude hotový školní řád" })),
+        el("span", { className: vse ? "ano" : "ne", textContent: kc(NASTAVENI.komplet) })));
+    }
     $("vyber").addEventListener("change", () => { prepocti(); over("produkty"); });
     prepocti();
   }
@@ -154,7 +164,7 @@
     if (spatne.length) { $(spatne[0]).focus(); return; }
     if ($("med").value) return;
     const d = Object.fromEntries(POLE.map(p => [p, $(p).value.trim()]));
-    d.ico = d.ico.replace(/\s/g, ""); if (!/^https?:/i.test(d.web)) d.web = "https://" + d.web; d.podminky = "2026-12-28"; d.produkty = vybrane(); if (nalez?.svp?.url && $("web").value.trim() === nactenyWeb) d.svp_url = nalez.svp.url; d.odeslano = new Date().toISOString();
+    d.ico = d.ico.replace(/\s/g, ""); if (!/^https?:/i.test(d.web)) d.web = "https://" + d.web; d.podminky = "2026-12-28"; d.produkty = vybrane(); d.cena = cenaCelkem(); if (nalez?.svp?.url && $("web").value.trim() === nactenyWeb) d.svp_url = nalez.svp.url; d.odeslano = new Date().toISOString();
     const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d))));
     if (ZKOUSKA) {
       $("stav").hidden = false;
