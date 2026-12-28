@@ -3,9 +3,33 @@
   const POLE = ["web", "ico", "email", "reditelka", "zmeny"];
 
   // rozepsaný formulář zůstane v prohlížeči, dokud se neodešle
-  const uloz = () => { try { sessionStorage.setItem(KLIC, JSON.stringify(Object.fromEntries(POLE.map(p => [p, $(p).value])))); } catch {} };
+  const uloz = () => { try { sessionStorage.setItem(KLIC, JSON.stringify({ ...Object.fromEntries(POLE.map(p => [p, $(p).value])), produkty: [...document.querySelectorAll("#vyber input:checked")].map(i => i.value) })); } catch {} };
   try { const d = JSON.parse(sessionStorage.getItem(KLIC) || "{}"); POLE.forEach(p => { if (d[p]) $(p).value = d[p]; }); } catch {}
   f.addEventListener("input", uloz);
+
+  // ceník: úvodní přehled i výběr ve formuláři se kreslí z NASTAVENI.produkty
+  const PRODUKTY = NASTAVENI.produkty || [], kc = n => n.toLocaleString("cs-CZ").replace(/\s/g, "\u00a0") + "\u00a0Kč";
+  const el = (t, o = {}, ...d) => { const e = Object.assign(document.createElement(t), o); e.append(...d); return e; };
+  const vybrane = () => [...$("vyber").querySelectorAll("input:checked")].map(i => i.value);
+  const prepocti = () => {
+    const s = PRODUKTY.filter(p => vybrane().includes(p.id)).reduce((a, p) => a + p.cena, 0);
+    $("celkem").textContent = s ? kc(s) + " včetně DPH." : "Vyberte aspoň jeden dokument.";
+  };
+  if (PRODUKTY.length) {
+    $("cenik").textContent = ""; $("vyber").textContent = "";
+    let drive = []; try { drive = JSON.parse(sessionStorage.getItem(KLIC) || "{}").produkty || []; } catch {}
+    const jde = PRODUKTY.filter(p => p.stav === "objednat");
+    PRODUKTY.forEach(p => {
+      const lze = p.stav === "objednat";
+      $("cenik").append(el("li", {}, el("div", {}, el("b", { textContent: p.nazev }),
+        el("small", {}, el("a", { href: p.odkaz, target: "_blank", rel: "noopener", textContent: p.predpis }), p.pozn ? ", " + p.pozn : "")),
+        el("span", { className: lze ? "ano" : "ne", textContent: lze ? kc(p.cena) : "Chystáme" })));
+      const i = el("input", { type: "checkbox", value: p.id, disabled: !lze, checked: lze && (drive.length ? drive.includes(p.id) : jde.length === 1 || p.id === "svp") });
+      $("vyber").append(el("label", { className: "souhlas" + (lze ? "" : " brzy") }, i, el("span", {}, el("b", { textContent: p.nazev }), lze ? " " + kc(p.cena) : " (chystáme)")));
+    });
+    $("vyber").addEventListener("change", () => { prepocti(); over("produkty"); });
+    prepocti();
+  }
 
   let nalez = null;
   const rucne = new Set(), PREDVYPLNENE = ["ico", "reditelka", "email"];
@@ -45,11 +69,12 @@
     },
     soubor: () => {
       const s = $("soubor").files[0];
-      if (!s) return nalez && !nalez.svp ? "Na webu jsme ŠVP nenašli. Přiložte ho prosím." : "";
+      if (!s) return nalez && !nalez.svp && vybrane().includes("svp") ? "Na webu jsme ŠVP nenašli. Přiložte ho prosím." : "";
       if (!/\.(pdf|docx)$/i.test(s.name)) return "Soubor musí být Word (.docx) nebo PDF. Starší .doc uložte ve Wordu jako .docx.";
       if (s.size > 9 * 1048576) return "Soubor má víc než 9 MB. Uložte ho bez obrázků nebo zmenšete PDF.";
       return "";
     },
+    produkty: () => vybrane().length ? "" : "Vyberte aspoň jeden dokument.",
     podminky: () => $("podminky").checked ? "" : "Bez souhlasu s podmínkami nejde objednat."
   };
   const over = i => {
@@ -129,7 +154,7 @@
     if (spatne.length) { $(spatne[0]).focus(); return; }
     if ($("med").value) return;
     const d = Object.fromEntries(POLE.map(p => [p, $(p).value.trim()]));
-    d.ico = d.ico.replace(/\s/g, ""); if (!/^https?:/i.test(d.web)) d.web = "https://" + d.web; d.podminky = "2026-12-28"; if (nalez?.svp?.url && $("web").value.trim() === nactenyWeb) d.svp_url = nalez.svp.url; d.odeslano = new Date().toISOString();
+    d.ico = d.ico.replace(/\s/g, ""); if (!/^https?:/i.test(d.web)) d.web = "https://" + d.web; d.podminky = "2026-12-28"; d.produkty = vybrane(); if (nalez?.svp?.url && $("web").value.trim() === nactenyWeb) d.svp_url = nalez.svp.url; d.odeslano = new Date().toISOString();
     const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d))));
     if (ZKOUSKA) {
       $("stav").hidden = false;

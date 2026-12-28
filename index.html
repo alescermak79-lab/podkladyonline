@@ -45,11 +45,12 @@
     </div>
     <div class="arch">
       <h3 class="mit">Co má mít školka ze zákona na webu</h3>
-      <ul class="dok">
-        <li><div><b>Školní vzdělávací program</b><small><a href="https://www.zakonyprolidi.cz/cs/2004-561#p5-3" target="_blank" rel="noopener">§&nbsp;5 odst.&nbsp;3 školského zákona</a>, do 1.&nbsp;9.&nbsp;2027 podle nového RVP PV</small></div><span class="ano">Připravíme</span></li>
+      <ul class="dok" id="cenik">
+        <li><div><b>Školní vzdělávací program</b><small><a href="https://www.zakonyprolidi.cz/cs/2004-561#p5-3" target="_blank" rel="noopener">§&nbsp;5 odst.&nbsp;3 školského zákona</a>, do 1.&nbsp;9.&nbsp;2027 podle nového RVP PV</small></div><span class="ano">2&nbsp;900&nbsp;Kč</span></li>
+        <li><div><b>Povinně zveřejňované informace</b><small><a href="https://www.zakonyprolidi.cz/cs/1999-106#p5" target="_blank" rel="noopener">zákon č.&nbsp;106/1999&nbsp;Sb.</a>, výroční zpráva do 1.&nbsp;března</small></div><span class="ne">Chystáme</span></li>
         <li><div><b>Školní řád</b><small><a href="https://www.zakonyprolidi.cz/cs/2004-561#p30" target="_blank" rel="noopener">§&nbsp;30 školského zákona</a></small></div><span class="ne">Chystáme</span></li>
       </ul>
-      <p class="dokp">Oba dokumenty musí být od 1.&nbsp;září 2025 dostupné na internetu. <a href="#povinnosti">Co předpisy ukládají</a></p>
+      <p class="dokp">ŠVP a školní řád musí být od 1.&nbsp;září 2025 dostupné na internetu. <a href="#povinnosti">Co předpisy ukládají</a></p>
       <p class="stitek">Ukázka z návrhu</p>
       <h3>Kaštan se probouzí (březen až květen)</h3>
       <p>Kaštan raší a kvete, na záhonech začíná nová práce. Děti sledují růst a učí se o živé věci pečovat.</p>
@@ -144,11 +145,12 @@ input[type=file]{width:100%;margin-top:5px;padding:16px;border:2px dashed #6f7f9
 .chyba{color:var(--chyba);font-size:15px;margin:5px 0 0;font-weight:700}
 [aria-invalid=true]{border-color:var(--chyba)!important}
 .souhrn{border-top:2px solid var(--sed);padding-top:20px;display:flex;gap:18px 28px;align-items:center;flex-wrap:wrap}.souhrn p{margin:0;flex:1 1 300px}
+.vyber{border:0;margin:0;padding:0;min-width:0}.vyber legend{padding:0;font-weight:700;color:var(--ink)}.vyber label{padding:9px 0}.vyber .brzy{color:#56606f}.vyber .brzy input{visibility:hidden}
 .stav{padding:16px 18px;background:var(--zed);color:var(--ink);border-radius:4px}
 @media(max-width:700px){#f{grid-template-columns:minmax(0,1fr);padding:22px 18px}.objednat{padding-block:48px}.souhrn .btn{width:100%}}
 </style>
 <section class="objednat" id="objednat"><div class="obal">
-  <h2>Objednat podklady pro ŠVP</h2>
+  <h2>Objednat podklady</h2>
   <p>Vložte web školky. Zbytek načteme a vy ho jen potvrdíte.</p>
   <form id="f" method="POST" enctype="multipart/form-data" novalidate>
     <div class="cele"><label class="p" for="web">Web školky *</label><div class="radek"><input id="web" type="text" inputmode="url" required maxlength="200" autocomplete="url" placeholder="www.vaseskolka.cz"><button type="button" class="btn druhe" id="nacist">Načíst údaje</button></div><p class="rada" id="nacteni" role="status">Údaje o školce i stávající ŠVP si načteme sami.</p></div>
@@ -160,10 +162,11 @@ input[type=file]{width:100%;margin-top:5px;padding:16px;border:2px dashed #6f7f9
       <label class="p" for="soubor">Stávající ŠVP</label><input id="soubor" name="attachment" type="file" accept=".pdf,.docx"><p class="rada">Word (.docx) nebo PDF do 9 MB, ne sken. Neposílejte údaje o dětech.</p>
       <label class="p" for="zmeny">Co se ve školce změnilo nebo co má v programu zůstat?</label><textarea id="zmeny" maxlength="1500" placeholder="Třeba nová třída, asistentka, tradiční slavnosti"></textarea>
     </details>
+    <fieldset class="cele vyber" id="produkty" tabindex="-1"><legend class="p">Co objednáváte *</legend><div id="vyber"><label class="souhlas"><input type="checkbox" value="svp" checked><span><b>Školní vzdělávací program</b> 2 900 Kč</span></label></div></fieldset>
     <div class="cele"><label class="souhlas"><input type="checkbox" id="podminky" required><span>Údaje výše souhlasí. Objednávám za školku a souhlasím s <a href="podminky.html" target="_blank">obchodními podmínkami</a>. Četl(a) jsem, jak <a href="ochrana-udaju.html" target="_blank">zacházíme s údaji</a>. *</span></label></div>
     <noscript><p class="cele chyba">Formulář potřebuje zapnutý JavaScript. Objednat můžete i e-mailem na info@podklady-online.cz, stačí poslat web a IČO školky.</p></noscript>
     <input type="text" name="_honey" id="med" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-    <div class="cele souhrn"><p><b>2 900 Kč včetně DPH.</b> Fakturu se splatností 14 dní pošleme zároveň s návrhem.</p><button class="btn" id="odeslat">Objednat s povinností platby</button></div>
+    <div class="cele souhrn"><p><b id="celkem">2 900 Kč včetně DPH.</b> Fakturu se splatností 14 dní pošleme zároveň s návrhem.</p><button class="btn" id="odeslat">Objednat s povinností platby</button></div>
     <div class="cele stav" id="stav" role="status" hidden></div>
   </form>
 </div></section>
