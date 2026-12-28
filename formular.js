@@ -182,5 +182,5 @@
     try { sessionStorage.removeItem(KLIC); } catch {}
     f.submit();
   });
-  addEventListener("pageshow", () => { $("odeslat").disabled = false; $("odeslat").textContent = "Objednat s povinností platby"; });
+  addEventListener("pageshow", () => { $("odeslat").disabled = false; $("odeslat").textContent = "Objednat"; });
 }
