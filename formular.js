@@ -1,6 +1,6 @@
 {
   const $ = i => document.getElementById(i), f = $("f"), ZKOUSKA = !NASTAVENI.kam, KLIC = "svp-rozepsano";
-  const POLE = ["web", "ico", "email", "reditelka", "zmeny"];
+  const POLE = ["web", "ico", "email", "reditelka", "zmeny", "ucinnost"];
 
   // rozepsaný formulář zůstane v prohlížeči, dokud se neodešle
   const uloz = () => { try { sessionStorage.setItem(KLIC, JSON.stringify({ ...Object.fromEntries(POLE.map(p => [p, $(p).value])), produkty: [...document.querySelectorAll("#vyber input:checked")].map(i => i.value) })); } catch {} };
@@ -22,6 +22,7 @@
   };
   const prepocti = () => {
     const s = cenaCelkem();
+    $("ucinnost-pole").hidden = !vybrane().includes("svp");
     $("celkem").textContent = s ? kc(s) + " včetně DPH." : "Vyberte aspoň jeden dokument.";
   };
   if (PRODUKTY.length) {
@@ -98,6 +99,7 @@
       return "";
     },
     produkty: () => vybrane().length ? "" : "Vyberte aspoň jeden dokument.",
+    ucinnost: v => !v || !vybrane().includes("svp") || (v >= new Date().toISOString().slice(0, 10) && v <= "2027-09-01") ? "" : "Vyberte datum od dneška do 1. září 2027.",
     podminky: () => $("podminky").checked ? "" : "Bez souhlasu s podmínkami nejde objednat."
   };
   const over = i => {
@@ -179,7 +181,7 @@
     if (spatne.length) { $(spatne[0]).focus(); return; }
     if ($("med").value) return;
     const d = Object.fromEntries(POLE.map(p => [p, $(p).value.trim()]));
-    d.ico = d.ico.replace(/\s/g, ""); if (!/^https?:/i.test(d.web)) d.web = "https://" + d.web; d.podminky = "2026-12-28"; d.produkty = vybrane(); d.cena = cenaCelkem(); if (nalez?.svp?.url && $("web").value.trim() === nactenyWeb) d.svp_url = nalez.svp.url; d.odeslano = new Date().toISOString();
+    d.ico = d.ico.replace(/\s/g, ""); if (!/^https?:/i.test(d.web)) d.web = "https://" + d.web; d.podminky = "2026-12-28"; d.produkty = vybrane(); d.cena = cenaCelkem(); if (!d.ucinnost || !d.produkty.includes("svp")) delete d.ucinnost; if (nalez?.svp?.url && $("web").value.trim() === nactenyWeb) d.svp_url = nalez.svp.url; d.odeslano = new Date().toISOString();
     const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d))));
     if (ZKOUSKA) {
       $("stav").hidden = false;
