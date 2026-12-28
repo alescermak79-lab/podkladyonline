@@ -109,6 +109,14 @@
     hlas(NASTAVENI.nacitani ? "Hotovo. Zkontrolujte prosím údaje." : "Ukázka: takhle budou vypadat načtené údaje.");
   };
   $("nacist").addEventListener("click", () => { nactenyWeb = ""; nacti(); });
+  // pole nahoře na stránce: přenese adresu do formuláře a rovnou načte údaje
+  $("rychle").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = $("web0").value.trim();
+    if (v) $("web").value = v;
+    $("objednat").scrollIntoView();
+    if (v) { nactenyWeb = ""; nacti(); uloz(); } else $("web").focus();
+  });
   $("web").addEventListener("change", nacti);
   $("web").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); nacti(); } });
 

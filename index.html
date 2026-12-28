@@ -20,8 +20,9 @@
 <style>
 .hlava{background:var(--sed);border-bottom:1px solid var(--cara)}.menu{background:#fff;border-bottom:1px solid var(--cara)}
 .lista{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
-.lista b{font-size:25px;color:var(--ink)}.lista a{display:inline-block;padding-block:10px;margin-left:28px;font-size:19px;font-weight:600;text-decoration:none}.lista a:hover{text-decoration:underline}
+.lista b{font-size:25px;color:var(--ink)}.lista a{display:inline-block;padding-block:10px;margin-left:24px;font-size:19px;font-weight:600;text-decoration:none}.lista a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:52px;padding-block:44px 0;align-items:stretch}
+.rychle{max-width:34em;margin-bottom:22px}.rychle .btn{min-height:48px;padding:9px 22px}
 .hero .uvod{font-size:20px;color:var(--ink);margin:20px 0 26px;max-width:34em}
 .hero>div:first-child{padding-bottom:44px}.hero .cena{margin-top:14px;color:var(--ink)}
 .arch{background:#fff;padding:34px 34px 26px;border-radius:4px 4px 0 0;border:1px solid var(--cara);border-bottom:0;font-size:16px;line-height:1.5}
@@ -29,14 +30,15 @@
 .arch ul{margin:4px 0 0;padding-left:19px}.arch small{color:#56606f;font-size:14px}
 .arch .pozn{margin-top:16px;padding-top:10px;border-top:1px solid var(--cara);font-size:15px;color:#56606f}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}.arch{padding:24px 20px}.lista a{margin:0 16px 0 0}}
+@media(max-width:480px){.lista{padding-block:10px;gap:0}.lista a{font-size:16px;margin-right:12px;padding-block:8px}}
 </style>
-<header><div class="menu"><div class="obal lista"><b>Podklady online</b><nav><a href="#obsah">Co dostanete</a><a href="#postup">Postup</a><a href="#objednat">Objednat</a></nav></div></div>
+<header><div class="menu"><div class="obal lista"><b>Podklady online</b><nav><a href="#obsah">Co dostanete</a><a href="#postup">Postup</a><a href="#povinnosti">Povinnosti</a><a href="#objednat">Objednat</a></nav></div></div>
   <div class="hlava"><div class="obal">
   <div class="hero">
     <div>
       <h1>Nový ŠVP nemusíte psát od prázdné stránky</h1>
-      <p class="uvod">Stačí nám odkaz na web školky. Najdeme na něm váš stávající ŠVP a připravíme z něj pracovní návrh podle nového RVP PV a žlutě označíme, co máte doplnit nebo ověřit.</p>
-      <a class="btn" href="#objednat">Objednat podklady</a>
+      <p class="uvod">Stačí nám odkaz na web školky. Najdeme na něm váš stávající ŠVP, připravíme z něj pracovní návrh podle nového RVP PV a žlutě označíme, co máte doplnit nebo ověřit.</p>
+      <form class="rychle" id="rychle" action="#objednat" novalidate><label class="p" for="web0">Web vaší školky</label><div class="radek"><input id="web0" type="text" inputmode="url" maxlength="200" autocomplete="url" placeholder="www.vaseskolka.cz"><button class="btn">Načíst údaje</button></div><p class="rada">Tím nic neobjednáváte. Ukážeme vám, co jsme na webu školky našli.</p></form>
       <p class="cena">2 900 Kč včetně DPH. Platíte až po dodání, na fakturu se splatností 14 dní.</p>
       <p class="cena">Podle starého RVP PV můžete učit jen do 31. srpna 2027. <a href="#povinnosti">Co ukládají předpisy</a></p>
     </div>
@@ -73,18 +75,35 @@
   </div>
 </section>
 
+<style>
+.postup{padding-block:0 76px}
+.postup ol{list-style:none;counter-reset:k;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.postup li{counter-increment:k}.postup li::before{content:counter(k);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:21px;margin-bottom:14px}
+.postup li p{margin:6px 0 0}
+@media(max-width:860px){.postup{padding-block:0 52px}.postup ol{grid-template-columns:minmax(0,1fr);gap:22px}.postup li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px}.postup li::before{grid-row:span 2}}
+</style>
+<section class="postup obal" id="postup">
+  <h2>Od objednávky k návrhu do 3 pracovních dnů</h2>
+  <ol>
+    <li><h3>Vložíte web školky</h3><p>Formulář načte údaje a stávající ŠVP. Potvrdíte je a doplníte jméno a e-mail.</p></li>
+    <li><h3>Připravíme návrh</h3><p>Před odesláním ho projde člověk.</p></li>
+    <li><h3>Dostanete e-mail</h3><p>Přijde návrh, průvodce a faktura.</p></li>
+    <li><h3>Napíšete, co upravit</h3><p>Jedno kolo úprav do 30 dnů je v ceně.</p></li>
+  </ol>
+</section>
+
 <section class="hranice"><div class="obal">
   <div><h2>Co uděláme my</h2><ul><li>najdeme na webu váš ŠVP a údaje o školce</li><li>převedeme ho do nové struktury</li><li>navrhneme postupy k 8 klíčovým kompetencím</li><li>zařadíme výsledky učení do vašich bloků</li><li>označíme, co v podkladech chybí nebo mohlo zastarat</li></ul></div>
   <div><h2>Co zůstává na vás</h2><ul><li>doplnit a ověřit žlutě označená místa</li><li>posoudit, jestli návrh odpovídá vaší školce</li><li>projednat ho s kolegyněmi a schválit</li></ul><p>Návrh vzniká s pomocí umělé inteligence a může obsahovat chyby. Nejde o právní služby. Za konečné znění odpovídá škola.</p></div>
 </div></section>
 
 <style>
-.zakon{padding-block:76px 0}.zakon>p{max-width:42em;margin-top:12px}
+.zakon{padding-block:76px}.zakon>p{max-width:42em;margin-top:12px}
 .zakon ul{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--cara)}
 .zakon li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 36px;padding:22px 0;border-bottom:1px solid var(--cara)}
 .zakon li>b{color:var(--ink);font-size:20px;line-height:1.3}.zakon li p{margin:6px 0 0}.zakon .zdroj{font-size:16px}
 .zakon .rada{margin-top:16px}
-@media(max-width:860px){.zakon{padding-block:52px 0}.zakon li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.zakon{padding-block:52px}.zakon li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="zakon obal" id="povinnosti">
   <h2>Co školce ukládají předpisy</h2>
@@ -98,26 +117,9 @@
 </section>
 
 <style>
-.postup{padding-block:76px}
-.postup ol{list-style:none;counter-reset:k;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.postup li{counter-increment:k}.postup li::before{content:counter(k);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:21px;margin-bottom:14px}
-.postup li p{margin:6px 0 0}
-@media(max-width:860px){.postup{padding-block:52px}.postup ol{grid-template-columns:minmax(0,1fr);gap:22px}.postup li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px}.postup li::before{grid-row:span 2}}
-</style>
-<section class="postup obal" id="postup">
-  <h2>Od objednávky k návrhu do 3 pracovních dnů</h2>
-  <ol>
-    <li><h3>Vložíte web školky</h3><p>Formulář načte údaje a stávající ŠVP. Potvrdíte je a doplníte jméno a e-mail.</p></li>
-    <li><h3>Připravíme návrh</h3><p>Před odesláním ho projde člověk.</p></li>
-    <li><h3>Dostanete e-mail</h3><p>Přijde návrh, průvodce a faktura.</p></li>
-    <li><h3>Napíšete, co upravit</h3><p>Jedno kolo úprav do 30 dnů je v ceně.</p></li>
-  </ol>
-</section>
-
-<style>
 .objednat{background:var(--sed);border-block:1px solid var(--cara);padding-block:64px}
 .objednat>.obal>p{max-width:40em;margin-top:12px}
-form{background:#fff;border:1px solid var(--cara);border-radius:4px;padding:34px;margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+#f{background:#fff;border:1px solid var(--cara);border-radius:4px;padding:34px;margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
 .cele{grid-column:1/-1}
 label.p{display:block;font-weight:700;color:var(--ink)}label.p span{font-weight:400;color:#56606f}
 input:not([type=checkbox]):not([type=file]),textarea{width:100%;min-height:48px;margin-top:5px;padding:10px 13px;border:2px solid #6f7f94;border-radius:4px;font:17px/1.4 "Source Sans 3",Roboto,Arial,sans-serif;color:var(--text);background:#fff}
@@ -134,7 +136,7 @@ input[type=file]{width:100%;margin-top:5px;padding:16px;border:2px dashed #6f7f9
 [aria-invalid=true]{border-color:var(--chyba)!important}
 .souhrn{border-top:2px solid var(--sed);padding-top:20px;display:flex;gap:18px 28px;align-items:center;flex-wrap:wrap}.souhrn p{margin:0;flex:1 1 300px}
 .stav{padding:16px 18px;background:var(--zed);color:var(--ink);border-radius:4px}
-@media(max-width:700px){form{grid-template-columns:minmax(0,1fr);padding:22px 18px}.objednat{padding-block:48px}.souhrn .btn{width:100%}}
+@media(max-width:700px){#f{grid-template-columns:minmax(0,1fr);padding:22px 18px}.objednat{padding-block:48px}.souhrn .btn{width:100%}}
 </style>
 <section class="objednat" id="objednat"><div class="obal">
   <h2>Objednat podklady pro ŠVP</h2>
@@ -150,6 +152,7 @@ input[type=file]{width:100%;margin-top:5px;padding:16px;border:2px dashed #6f7f9
       <label class="p" for="zmeny">Co se ve školce změnilo nebo co má v programu zůstat?</label><textarea id="zmeny" maxlength="1500" placeholder="Třeba nová třída, asistentka, tradiční slavnosti"></textarea>
     </details>
     <div class="cele"><label class="souhlas"><input type="checkbox" id="podminky" required><span>Údaje výše souhlasí. Objednávám za školku a souhlasím s <a href="podminky.html" target="_blank">obchodními podmínkami</a>. Četl(a) jsem, jak <a href="ochrana-udaju.html" target="_blank">zacházíme s údaji</a>. *</span></label></div>
+    <noscript><p class="cele chyba">Formulář potřebuje zapnutý JavaScript. Objednat můžete i e-mailem na info@smart-switch.cz, stačí poslat web a IČO školky.</p></noscript>
     <input type="text" name="_honey" id="med" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <div class="cele souhrn"><p><b>2 900 Kč včetně DPH.</b> Fakturu se splatností 14 dní pošleme zároveň s návrhem.</p><button class="btn" id="odeslat">Objednat s povinností platby</button></div>
     <div class="cele stav" id="stav" role="status" hidden></div>
@@ -163,6 +166,7 @@ input[type=file]{width:100%;margin-top:5px;padding:16px;border:2px dashed #6f7f9
 <section class="otazky obal">
   <h2>Časté otázky</h2>
   <details><summary>Bude návrh určitě v souladu s RVP PV?</summary><p>Vycházíme z jeho závazné části a kontrolujeme, že návrh obsahuje všechny výsledky učení. Soulad s praxí ve vaší školce ale můžete posoudit jen vy. Proto dostanete návrh k dopracování, ne hotový podepsaný dokument.</p></details>
+  <details><summary>Co když nám návrh nebude vyhovovat?</summary><p>Napište, co upravit. Jedno kolo úprav do 30 dnů je v ceně. Když podklady neodpovídají tomu, co tady popisujeme, opravíme je zdarma, a pokud to nejde, vrátíme přiměřenou část ceny.</p></details>
   <details><summary>Co když ŠVP na webu nemáme?</summary><p>Přiložte ho ve formuláři. Když ho nenajdeme a nebude ani přiložený, napíšeme vám o něj. Ze skenu text spolehlivě nepřečteme, proto je nejlepší Word. Pokud máte jen sken, napište nám před objednáním na <a href="mailto:info@smart-switch.cz">info@smart-switch.cz</a>.</p></details>
   <details><summary>Co si z webu načtete?</summary><p>Jen to, co je veřejně dostupné: ŠVP, název, adresu, kontakty a informace o třídách a provozu. Použijeme to jen na váš návrh a smažeme do 60 dnů od dodání. Zpracovává to umělá inteligence společnosti Anthropic.</p></details>
   <details><summary>Potřebujeme nejdřív objednávku schválit. Co teď?</summary><p>Napište na <a href="mailto:info@smart-switch.cz">info@smart-switch.cz</a> název a IČO školky. Pošleme vám cenovou nabídku, kterou můžete přiložit ke schválení.</p></details>
