@@ -15,6 +15,11 @@
     const v = vybrane(), vse = NASTAVENI.komplet && PRODUKTY.every(p => p.stav === "objednat" && v.includes(p.id));
     return vse ? NASTAVENI.komplet : PRODUKTY.filter(p => v.includes(p.id)).reduce((a, p) => a + p.cena, 0);
   };
+  const radChybi = () => {   // školní řád je objednaný, ale na webu jsme ho nenašli a není přiložený
+    const ch = !!(nalez && "rad" in nalez && !nalez.rad && vybrane().includes("rad") && !$("soubor2").files[0]);
+    $("bezradu").hidden = !ch;
+    if (ch) $("soubor2").closest("details").open = true;
+  };
   const prepocti = () => {
     const s = cenaCelkem();
     $("celkem").textContent = s ? kc(s) + " včetně DPH." : "Vyberte aspoň jeden dokument.";
@@ -37,7 +42,8 @@
         el("small", { textContent: vse ? "výhodněji než jednotlivě" : "výhodněji než jednotlivě, až bude hotový školní řád" })),
         el("span", { className: vse ? "ano" : "ne", textContent: kc(NASTAVENI.komplet) })));
     }
-    $("vyber").addEventListener("change", () => { prepocti(); over("produkty"); if ($("soubor-chyba")) over("soubor"); });
+    $("vyber").addEventListener("change", () => { prepocti(); over("produkty"); if ($("soubor-chyba")) over("soubor"); radChybi(); });
+    $("soubor2").addEventListener("change", radChybi);
     prepocti();
   }
 
@@ -81,7 +87,14 @@
       const s = $("soubor").files[0];
       if (!s) return nalez && !nalez.svp && vybrane().includes("svp") ? "Na webu jsme ŠVP nenašli. Přiložte ho prosím." : "";
       if (!/\.(pdf|docx)$/i.test(s.name)) return "Soubor musí být Word (.docx) nebo PDF. Starší .doc uložte ve Wordu jako .docx.";
-      if (s.size > 9 * 1048576) return "Soubor má víc než 9 MB. Uložte ho bez obrázků nebo zmenšete PDF.";
+      if (s.size + ($("soubor2").files[0]?.size || 0) > 9 * 1048576) return "Soubory mají dohromady víc než 9 MB. Uložte je bez obrázků nebo zmenšete PDF.";
+      return "";
+    },
+    soubor2: () => {
+      const s = $("soubor2").files[0];
+      if (!s) return "";
+      if (!/\.(pdf|docx)$/i.test(s.name)) return "Soubor musí být Word (.docx) nebo PDF. Starší .doc uložte ve Wordu jako .docx.";
+      if (s.size + ($("soubor").files[0]?.size || 0) > 9 * 1048576) return "Soubory mají dohromady víc než 9 MB. Uložte je bez obrázků nebo zmenšete PDF.";
       return "";
     },
     produkty: () => vybrane().length ? "" : "Vyberte aspoň jeden dokument.",
@@ -137,10 +150,12 @@
     radek("Ředitelka", d.reditelka, "nenašli jsme");
     radek("E-mail", d.emaily?.[0], "na webu jsme ho nenašli, před odesláním dokumentů ho ověříme");
     radek("Stávající ŠVP", d.svp?.nazev, "na webu jsme ho nenašli, přiložte ho prosím níže", d.svp?.url);
+    if ("rad" in d) radek("Školní řád", d.rad?.nazev, "na webu jsme ho nenašli", d.rad?.url);
+    if ("info106" in d) radek("Povinně zveřejňované informace", d.info106?.nazev, "stránku jsme na webu nenašli, připravíme vám ji", d.info106?.url);
     predvypln("ico", d.skola?.ico); predvypln("reditelka", d.reditelka); predvypln("email", d.emaily?.[0]);
     nabidniEmaily(d.emaily || []);
     if (!d.svp) $("soubor").closest("details").open = true;
-    $("bezsvp").hidden = !!d.svp;
+    $("bezsvp").hidden = !!d.svp; radChybi();
     $("nalez").hidden = false; uloz();
     hlas(NASTAVENI.nacitani ? "Hotovo. Zkontrolujte prosím údaje." : "Ukázka: takhle budou vypadat načtené údaje.");
   };
@@ -160,7 +175,7 @@
   f.addEventListener("submit", e => {
     e.preventDefault();
     const spatne = Object.keys(kontrola).filter(i => !over(i));
-    if (spatne.includes("soubor")) $("soubor").closest("details").open = true;
+    if (spatne.includes("soubor") || spatne.includes("soubor2")) $("soubor").closest("details").open = true;
     if (spatne.length) { $(spatne[0]).focus(); return; }
     if ($("med").value) return;
     const d = Object.fromEntries(POLE.map(p => [p, $(p).value.trim()]));

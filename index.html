@@ -2,12 +2,12 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<title>ŠVP pro MŠ podle nového RVP PV | Podklady online</title>
+<title>Zákonné dokumenty pro MŠ: ŠVP, školní řád, povinné informace | Podklady online</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Vložíte web školky a dostanete pracovní podklady ve Wordu: ŠVP podle nového RVP PV, školní řád a povinně zveřejňované informace. Platíte až po dodání, jen když jste spokojeni.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a5a96'/%3E%3Cpath d='M9 7h11l4 4v14H9z' fill='%23fff' stroke='%231f2a55' stroke-width='2'/%3E%3Cpath d='M12 15h9M12 19h6' stroke='%231f2a55' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://podklady-online.cz/">
-<meta property="og:title" content="ŠVP pro MŠ podle nového RVP PV">
+<meta property="og:title" content="Zákonné dokumenty pro mateřské školy">
 <meta property="og:description" content="ŠVP podle nového RVP PV, školní řád a povinně zveřejňované informace pro mateřské školy. Platíte až po dodání, jen když jste spokojeni.">
 <meta property="og:url" content="https://podklady-online.cz/">
 <meta property="og:type" content="website">
@@ -37,8 +37,8 @@
   <div class="hlava"><div class="obal">
   <div class="hero">
     <div>
-      <h1>Nový ŠVP nemusíte psát od prázdné stránky</h1>
-      <p class="uvod">Stačí nám odkaz na web školky. Najdeme na něm váš stávající ŠVP, připravíme z něj pracovní návrh podle nového RVP PV a žlutě označíme, co máte doplnit nebo ověřit.</p>
+      <h1>Zákonné dokumenty školky nemusíte psát od prázdné stránky</h1>
+      <p class="uvod">Stačí nám odkaz na web školky. Najdeme na něm váš ŠVP, školní řád a údaje o školce, připravíme pracovní návrhy podle platných předpisů a žlutě označíme, co máte doplnit nebo ověřit.</p>
       <form class="rychle" id="rychle" action="#objednat" novalidate><label class="p" for="web0">Web vaší školky</label><div class="radek"><input id="web0" type="text" inputmode="url" maxlength="200" autocomplete="url" placeholder="www.vaseskolka.cz"><button class="btn">Načíst údaje</button></div><p class="rada">Tím nic neobjednáváte. Ukážeme vám, co jsme na webu školky našli.</p></form>
       <p class="cena"><b>Nebudete spokojeni? Neplatíte.</b> Fakturu pošleme až s hotovými podklady. Když vám nebudou vyhovovat, do 14 dnů nám napište a fakturu zrušíme.</p>
       <p class="cena">Podle starého RVP PV můžete učit jen do 31. srpna 2027. <a href="#povinnosti">Co ukládají předpisy</a></p>
@@ -161,13 +161,13 @@ input[type=file]{width:100%;margin-top:5px;padding:16px;border:2px dashed #6f7f9
   <p>Vložte web školky. Zbytek načteme a vy ho jen potvrdíte.</p>
   <form id="f" method="POST" enctype="multipart/form-data" novalidate>
     <div class="cele"><label class="p" for="web">Web školky *</label><div class="radek"><input id="web" type="text" inputmode="url" required maxlength="200" autocomplete="url" placeholder="www.vaseskolka.cz"><button type="button" class="btn druhe" id="nacist">Načíst údaje</button></div><p class="rada" id="nacteni" role="status">Údaje o školce i stávající dokumenty si načteme sami.</p></div>
-    <div class="cele nalez" id="nalez" hidden><h3>Našli jsme na vašem webu</h3><dl id="udaje"></dl><p class="rada" id="bezsvp" hidden>ŠVP má být od 1. září 2025 dostupný i na internetu (<a href="https://www.zakonyprolidi.cz/cs/2004-561#p5-3" target="_blank" rel="noopener">§&nbsp;5 odst.&nbsp;3 školského zákona</a>). Možná ho na webu máte jinde, než jsme hledali. Když ne, hotový nový ŠVP tam potom vyvěste.</p><p class="rada">Něco nesedí? Napište to dole do poznámky, nebo přiložte správný dokument.</p></div>
+    <div class="cele nalez" id="nalez" hidden><h3>Našli jsme na vašem webu</h3><dl id="udaje"></dl><p class="rada" id="bezsvp" hidden>ŠVP má být od 1. září 2025 dostupný i na internetu (<a href="https://www.zakonyprolidi.cz/cs/2004-561#p5-3" target="_blank" rel="noopener">§&nbsp;5 odst.&nbsp;3 školského zákona</a>). Možná ho na webu máte jinde, než jsme hledali. Když ne, hotový nový ŠVP tam potom vyvěste.</p><p class="rada" id="bezradu" hidden>Školní řád jsme na webu nenašli. Přiložte ho prosím níže. Bez něj dostanete jen osnovu s místy k doplnění.</p><p class="rada">Něco nesedí? Napište to dole do poznámky, nebo přiložte správný dokument.</p></div>
     <div><label class="p" for="ico">IČO školky *</label><input id="ico" required inputmode="numeric" maxlength="10" placeholder="8 číslic"></div>
     <div><label class="p" for="reditelka">Vaše jméno *</label><input id="reditelka" required maxlength="120" autocomplete="name"></div>
     <div class="cele"><label class="p" for="email">E-mail pro doručení *</label><input id="email" name="email" type="email" required maxlength="120" autocomplete="off" list="emaily"><datalist id="emaily"></datalist><div id="volby" class="volby" hidden></div><p class="rada">Dokumenty posíláme jen na e-mail uvedený na webu školky.</p></div>
-    <details class="cele vic"><summary>ŠVP na webu nemáte, nebo chcete něco dodat?</summary>
-      <label class="p" for="soubor">Stávající ŠVP</label><input id="soubor" name="attachment" type="file" accept=".pdf,.docx"><p class="rada">Word (.docx) nebo PDF do 9 MB, ne sken. Neposílejte údaje o dětech.</p>
-      <label class="p" for="zmeny">Co se ve školce změnilo nebo co má v programu zůstat?</label><textarea id="zmeny" maxlength="1500" placeholder="Třeba nová třída, asistentka, tradiční slavnosti"></textarea>
+    <details class="cele vic"><summary>Dokument na webu nemáte, nebo chcete něco dodat?</summary>
+      <label class="p" for="soubor">Stávající ŠVP</label><input id="soubor" name="attachment" type="file" accept=".pdf,.docx"><label class="p" for="soubor2">Stávající školní řád</label><input id="soubor2" name="attachment2" type="file" accept=".pdf,.docx"><p class="rada">Word (.docx) nebo PDF, oba soubory dohromady do 9 MB, ne sken. Neposílejte údaje o dětech.</p>
+      <label class="p" for="zmeny">Co se ve školce změnilo nebo co má v dokumentech zůstat?</label><textarea id="zmeny" maxlength="1500" placeholder="Třeba nová třída, asistentka, tradiční slavnosti"></textarea>
     </details>
     <fieldset class="cele vyber" id="produkty" tabindex="-1"><legend class="p">Co objednáváte *</legend><div id="vyber"><label class="souhlas"><input type="checkbox" value="svp" checked><span><b>Školní vzdělávací program</b> 2 900 Kč</span></label><label class="souhlas"><input type="checkbox" value="info106"><span><b>Povinně zveřejňované informace</b> 690 Kč</span></label><label class="souhlas"><input type="checkbox" value="rad"><span><b>Školní řád</b> 1 900 Kč</span></label></div></fieldset>
     <div class="cele"><label class="souhlas"><input type="checkbox" id="podminky" required><span>Údaje výše souhlasí. Objednávám za školku a souhlasím s <a href="podminky.html" target="_blank">obchodními podmínkami</a>. Četl(a) jsem, jak <a href="ochrana-udaju.html" target="_blank">zacházíme s údaji</a>. *</span></label></div>
