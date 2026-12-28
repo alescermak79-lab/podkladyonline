@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Zrušení objednávky | Podklady online</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="styl.css">
+<style>
+.zr{display:grid;gap:18px;max-width:640px;margin-top:22px}
+.zr label.p,.zr legend{display:block;font-weight:700;color:var(--ink);margin-bottom:6px;padding:0}
+.zr input[type=text],.zr input[type=email],.zr textarea{width:100%;padding:11px 13px;border:2px solid #6b7686;border-radius:4px;font:inherit;background:#fff}
+.zr textarea{min-height:96px}.zr fieldset{border:0;margin:0;padding:0}
+.zr .v{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:6px 0;align-items:start}
+.zr .v input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--ink)}
+.zr .rada{font-size:15px;color:#56606f;margin:4px 0 0}.zr .chyba{color:#b3261e;font-weight:700;margin:4px 0 0}
+</style></head>
+<body>
+<main class="doc"><nav class="cesta" aria-label="Kde jste"><a href="index.html">Úvod</a> / Zrušení objednávky</nav><h1>Zrušení objednávky</h1>
+<p>Když vám podklady nevyhovují, do 14 dnů od dodání fakturu zrušíme a nic neplatíte. Stačí vyplnit web školky a e-mail.</p>
+<p>Otázky pod tím jsou dobrovolné. Pomůžou nám podklady zlepšit. Pokud by stačila úprava, napište co, a opravíme to zdarma.</p>
+<form class="zr" id="z" method="POST" novalidate>
+  <div><label class="p" for="web">Web školky nebo číslo zakázky *</label><input id="web" name="skolka" type="text" required maxlength="200" placeholder="www.vaseskolka.cz"></div>
+  <div><label class="p" for="email">Váš e-mail *</label><input id="email" name="email" type="email" required maxlength="120" autocomplete="email"><p class="rada">Na něj pošleme potvrzení, že je faktura zrušená.</p></div>
+  <fieldset><legend>Co chcete udělat?</legend>
+    <label class="v"><input type="radio" name="co" value="Zrušit objednávku" checked><span>Zrušit objednávku a fakturu</span></label>
+    <label class="v"><input type="radio" name="co" value="Raději úpravu zdarma"><span>Raději chci podklady zdarma upravit</span></label>
+  </fieldset>
+  <fieldset><legend>Co vám nevyhovovalo? (dobrovolné)</legend>
+    <label class="v"><input type="checkbox" name="duvod" value="Příliš mnoho míst k doplnění"><span>Zbylo příliš mnoho míst k doplnění</span></label>
+    <label class="v"><input type="checkbox" name="duvod" value="Neodpovídá naší školce"><span>Text neodpovídá naší školce</span></label>
+    <label class="v"><input type="checkbox" name="duvod" value="Chyby nebo nepřesnosti"><span>Byly v něm chyby nebo nepřesnosti</span></label>
+    <label class="v"><input type="checkbox" name="duvod" value="Čekali jsme hotový dokument"><span>Čekali jsme hotový dokument k podpisu</span></label>
+    <label class="v"><input type="checkbox" name="duvod" value="Vyřešili jsme jinak"><span>Vyřešili jsme to mezitím jinak</span></label>
+    <label class="v"><input type="checkbox" name="duvod" value="Cena"><span>Cena</span></label>
+  </fieldset>
+  <div><label class="p" for="zmena">Co bychom museli udělat jinak, abyste si podklady nechali? (dobrovolné)</label><textarea id="zmena" name="co_zmenit" maxlength="2000"></textarea></div>
+  <input type="text" name="_honey" id="med" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+  <p class="chyba" id="chyba" role="alert" hidden></p>
+  <div><button class="btn" id="odeslat">Odeslat</button></div>
+</form>
+<noscript><p>Formulář potřebuje zapnutý JavaScript. Stejně dobře stačí napsat na info@podklady-online.cz.</p></noscript>
+</main>
+<script src="nastaveni.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), f = $("z");
+  const w = new URLSearchParams(location.search).get("z"); if (w) $("web").value = w.slice(0, 200);
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const web = $("web").value.trim(), em = $("email").value.trim();
+    const t = !web ? "Vyplňte web školky nebo číslo zakázky." : !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em) ? "Vyplňte celou e-mailovou adresu." : "";
+    $("chyba").hidden = !t; $("chyba").textContent = t;
+    if (t) { $(!web ? "web" : "email").focus(); return; }
+    if ($("med").value) return;
+    const s = (n, v) => { const i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = v; f.append(i); };
+    f.action = NASTAVENI.kam;
+    s("_subject", (f.co.value === "Zrušit objednávku" ? "Zrušení objednávky: " : "Žádost o úpravu: ") + web);
+    s("_template", "box"); s("_captcha", "false"); s("_next", new URL("zruseni-odeslano.html", location.href).href);
+    $("odeslat").disabled = true; $("odeslat").textContent = "Odesíláme…";
+    f.submit();
+  });
+  addEventListener("pageshow", () => { $("odeslat").disabled = false; $("odeslat").textContent = "Odeslat"; });
+}
+</script>
+</body></html>
