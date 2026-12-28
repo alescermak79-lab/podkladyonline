@@ -26,7 +26,7 @@
 .hero .uvod{font-size:20px;color:var(--ink);margin:20px 0 26px;max-width:34em}
 .hero>div:first-child{padding-bottom:44px}.hero .cena{margin-top:14px;color:var(--ink)}
 .arch{background:#fff;padding:34px 34px 26px;border-radius:4px 4px 0 0;border:1px solid var(--cara);border-bottom:0;font-size:16px;line-height:1.5}
-.arch .podle{font-size:17px;color:var(--ink);margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--cara)}.arch .stitek{font-size:14px;color:#56606f;margin:0 0 4px}
+.arch .mit{font-size:20px;margin-bottom:6px}.arch .dok{list-style:none;margin:0;padding:0}.dok li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--cara)}.dok b{display:block;color:var(--ink);font-size:17px}.dok small{display:block;margin-top:2px}.dok span{flex:none;font-weight:700;font-size:14px;padding:5px 11px;border-radius:4px}.dok .ano{background:var(--ink);color:#fff}.dok .ne{background:var(--sed);color:#56606f;border:1px solid var(--cara)}.arch .dokp{font-size:15px;color:#56606f;margin:12px 0 22px}.arch .stitek{font-size:14px;color:#56606f;margin:0 0 4px}
 .arch h3{font-size:22px;margin-bottom:12px}.arch h4{margin:16px 0 4px;color:var(--ink);font-size:17px}.arch p{margin-bottom:8px}
 .arch ul{margin:4px 0 0;padding-left:19px}.arch small{color:#56606f;font-size:14px}
 .arch .pozn{margin-top:16px;padding-top:10px;border-top:1px solid var(--cara);font-size:15px;color:#56606f}
@@ -44,12 +44,17 @@
       <p class="cena">Podle starého RVP PV můžete učit jen do 31. srpna 2027. <a href="#povinnosti">Co ukládají předpisy</a></p>
     </div>
     <div class="arch">
-      <p class="podle"><b>Podklady pro školky připravujeme podle nového RVP PV a školského zákona.</b> Vycházíme z opatření MŠMT č.&nbsp;j. MSMT-17147/2024-4 a z §&nbsp;5 zákona č.&nbsp;561/2004&nbsp;Sb. <a href="#povinnosti">Co předpisy ukládají</a></p>
+      <h3 class="mit">Co má mít školka ze zákona na webu</h3>
+      <ul class="dok">
+        <li><div><b>Školní vzdělávací program</b><small><a href="https://www.zakonyprolidi.cz/cs/2004-561#p5-3" target="_blank" rel="noopener">§&nbsp;5 odst.&nbsp;3 školského zákona</a>, do 1.&nbsp;9.&nbsp;2027 podle nového RVP PV</small></div><span class="ano">Připravíme</span></li>
+        <li><div><b>Školní řád</b><small><a href="https://www.zakonyprolidi.cz/cs/2004-561#p30" target="_blank" rel="noopener">§&nbsp;30 školského zákona</a></small></div><span class="ne">Chystáme</span></li>
+      </ul>
+      <p class="dokp">Oba dokumenty musí být od 1.&nbsp;září 2025 dostupné na internetu. <a href="#povinnosti">Co předpisy ukládají</a></p>
       <p class="stitek">Ukázka z návrhu</p>
       <h3>Kaštan se probouzí (březen až květen)</h3>
       <p>Kaštan raší a kvete, na záhonech začíná nová práce. Děti sledují růst a učí se o živé věci pečovat.</p>
       <h4>Činnosti ve třídě</h4>
-      <ul><li>Kaštan na jaře: kreslení pupenů, listů a květů, měření a porovnání s podzimním záznamem.</li><li>Setí a sázení: příprava záhonů, zalévání, měření výšky rostlin.</li></ul>
+      <ul><li>Setí a sázení: příprava záhonů, zalévání, měření výšky rostlin.</li></ul>
       <p style="margin-top:10px">Růst rostlin mohou děti zaznamenávat i fotografiemi. <mark>Doplnit: jaké digitální pomůcky školka má a používá</mark></p>
       <h4>Očekávané výsledky učení</h4>
       <ul><li>Spolupodílí se na péči o rostliny a živočichy. <small>DAS-ZPO-000-PV1-005</small></li></ul>
@@ -156,7 +161,7 @@ input[type=file]{width:100%;margin-top:5px;padding:16px;border:2px dashed #6f7f9
       <label class="p" for="zmeny">Co se ve školce změnilo nebo co má v programu zůstat?</label><textarea id="zmeny" maxlength="1500" placeholder="Třeba nová třída, asistentka, tradiční slavnosti"></textarea>
     </details>
     <div class="cele"><label class="souhlas"><input type="checkbox" id="podminky" required><span>Údaje výše souhlasí. Objednávám za školku a souhlasím s <a href="podminky.html" target="_blank">obchodními podmínkami</a>. Četl(a) jsem, jak <a href="ochrana-udaju.html" target="_blank">zacházíme s údaji</a>. *</span></label></div>
-    <noscript><p class="cele chyba">Formulář potřebuje zapnutý JavaScript. Objednat můžete i e-mailem na info@smart-switch.cz, stačí poslat web a IČO školky.</p></noscript>
+    <noscript><p class="cele chyba">Formulář potřebuje zapnutý JavaScript. Objednat můžete i e-mailem na info@podklady-online.cz, stačí poslat web a IČO školky.</p></noscript>
     <input type="text" name="_honey" id="med" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <div class="cele souhrn"><p><b>2 900 Kč včetně DPH.</b> Fakturu se splatností 14 dní pošleme zároveň s návrhem.</p><button class="btn" id="odeslat">Objednat s povinností platby</button></div>
     <div class="cele stav" id="stav" role="status" hidden></div>
@@ -171,12 +176,12 @@ input[type=file]{width:100%;margin-top:5px;padding:16px;border:2px dashed #6f7f9
   <h2>Časté otázky</h2>
   <details><summary>Bude návrh určitě v souladu s RVP PV?</summary><p>Vycházíme z jeho závazné části a kontrolujeme, že návrh obsahuje všechny výsledky učení. Soulad s praxí ve vaší školce ale můžete posoudit jen vy. Proto dostanete návrh k dopracování, ne hotový podepsaný dokument.</p></details>
   <details><summary>Co když nám návrh nebude vyhovovat?</summary><p>Napište, co upravit. Jedno kolo úprav do 30 dnů je v ceně. Když podklady neodpovídají tomu, co tady popisujeme, opravíme je zdarma, a pokud to nejde, vrátíme přiměřenou část ceny.</p></details>
-  <details><summary>Co když ŠVP na webu nemáme?</summary><p>Přiložte ho ve formuláři. Když ho nenajdeme a nebude ani přiložený, napíšeme vám o něj. Ze skenu text spolehlivě nepřečteme, proto je nejlepší Word. Pokud máte jen sken, napište nám před objednáním na <a href="mailto:info@smart-switch.cz">info@smart-switch.cz</a>.</p></details>
+  <details><summary>Co když ŠVP na webu nemáme?</summary><p>Přiložte ho ve formuláři. Když ho nenajdeme a nebude ani přiložený, napíšeme vám o něj. Ze skenu text spolehlivě nepřečteme, proto je nejlepší Word. Pokud máte jen sken, napište nám před objednáním na <a href="mailto:info@podklady-online.cz">info@podklady-online.cz</a>.</p></details>
   <details><summary>Co si z webu načtete?</summary><p>Jen to, co je veřejně dostupné: ŠVP, název, adresu, kontakty a informace o třídách a provozu. Použijeme to jen na váš návrh a smažeme do 60 dnů od dodání. Zpracovává to umělá inteligence společnosti Anthropic.</p></details>
-  <details><summary>Potřebujeme nejdřív objednávku schválit. Co teď?</summary><p>Napište na <a href="mailto:info@smart-switch.cz">info@smart-switch.cz</a> název a IČO školky. Pošleme vám cenovou nabídku, kterou můžete přiložit ke schválení.</p></details>
+  <details><summary>Potřebujeme nejdřív objednávku schválit. Co teď?</summary><p>Napište na <a href="mailto:info@podklady-online.cz">info@podklady-online.cz</a> název a IČO školky. Pošleme vám cenovou nabídku, kterou můžete přiložit ke schválení.</p></details>
 </section>
 </main>
-<footer><div class="obal"><a href="podminky.html">Obchodní podmínky</a><a href="ochrana-udaju.html">Ochrana údajů</a><a href="mailto:info@smart-switch.cz">info@smart-switch.cz</a><p>Soukromou službu provozuje 1. e-shop s.r.o., IČO 06767516, Milíčova 1888, 250 82 Úvaly, zapsaná u Městského soudu v Praze, oddíl C, vložka 288007.</p></div></footer>
+<footer><div class="obal"><a href="podminky.html">Obchodní podmínky</a><a href="ochrana-udaju.html">Ochrana údajů</a><a href="mailto:info@podklady-online.cz">info@podklady-online.cz</a><p>Soukromou službu provozuje 1. e-shop s.r.o., IČO 06767516, Milíčova 1888, 250 82 Úvaly, zapsaná u Městského soudu v Praze, oddíl C, vložka 288007.</p></div></footer>
 <script src="nastaveni.js"></script>
 <script src="formular.js"></script>
 </body>
