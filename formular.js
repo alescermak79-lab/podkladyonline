@@ -105,6 +105,7 @@
     predvypln("ico", d.skola?.ico); predvypln("reditelka", d.reditelka); predvypln("email", d.emaily?.[0]);
     nabidniEmaily(d.emaily || []);
     if (!d.svp) $("soubor").closest("details").open = true;
+    $("bezsvp").hidden = !!d.svp;
     $("nalez").hidden = false; uloz();
     hlas(NASTAVENI.nacitani ? "Hotovo. Zkontrolujte prosím údaje." : "Ukázka: takhle budou vypadat načtené údaje.");
   };

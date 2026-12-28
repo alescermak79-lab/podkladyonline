@@ -86,7 +86,7 @@
   <h2>Od objednávky k návrhu do 3 pracovních dnů</h2>
   <ol>
     <li><h3>Vložíte web školky</h3><p>Formulář načte údaje a stávající ŠVP. Potvrdíte je a doplníte jméno a e-mail.</p></li>
-    <li><h3>Připravíme návrh</h3><p>Před odesláním ho projde člověk.</p></li>
+    <li><h3>Připravíme návrh</h3><p>Projde automatickou kontrolou proti RVP PV a předpisům.</p></li>
     <li><h3>Dostanete e-mail</h3><p>Přijde návrh, průvodce a faktura.</p></li>
     <li><h3>Napíšete, co upravit</h3><p>Jedno kolo úprav do 30 dnů je v ceně.</p></li>
   </ol>
@@ -94,7 +94,7 @@
 
 <section class="hranice"><div class="obal">
   <div><h2>Co uděláme my</h2><ul><li>najdeme na webu váš ŠVP a údaje o školce</li><li>převedeme ho do nové struktury</li><li>navrhneme postupy k 8 klíčovým kompetencím</li><li>zařadíme výsledky učení do vašich bloků</li><li>označíme, co v podkladech chybí nebo mohlo zastarat</li></ul></div>
-  <div><h2>Co zůstává na vás</h2><ul><li>doplnit a ověřit žlutě označená místa</li><li>posoudit, jestli návrh odpovídá vaší školce</li><li>projednat ho s kolegyněmi a schválit</li></ul><p>Návrh vzniká s pomocí umělé inteligence a může obsahovat chyby. Nejde o právní služby. Za konečné znění odpovídá škola.</p></div>
+  <div><h2>Co zůstává na vás</h2><ul><li>doplnit a ověřit žlutě označená místa</li><li>posoudit, jestli návrh odpovídá vaší školce</li><li>projednat ho s kolegyněmi a schválit</li></ul><p>Návrh připravuje umělá inteligence a před odesláním ho nečte člověk, jen automatická kontrola. Může obsahovat chyby. Nejde o právní služby. Za konečné znění odpovídá škola.</p></div>
 </div></section>
 
 <style>
@@ -143,7 +143,7 @@ input[type=file]{width:100%;margin-top:5px;padding:16px;border:2px dashed #6f7f9
   <p>Vložte web školky. Zbytek načteme a vy ho jen potvrdíte.</p>
   <form id="f" method="POST" enctype="multipart/form-data" novalidate>
     <div class="cele"><label class="p" for="web">Web školky *</label><div class="radek"><input id="web" type="text" inputmode="url" required maxlength="200" autocomplete="url" placeholder="www.vaseskolka.cz"><button type="button" class="btn druhe" id="nacist">Načíst údaje</button></div><p class="rada" id="nacteni" role="status">Údaje o školce i stávající ŠVP si načteme sami.</p></div>
-    <div class="cele nalez" id="nalez" hidden><h3>Našli jsme na vašem webu</h3><dl id="udaje"></dl><p class="rada">Něco nesedí? Napište to dole do poznámky, nebo přiložte správný dokument.</p></div>
+    <div class="cele nalez" id="nalez" hidden><h3>Našli jsme na vašem webu</h3><dl id="udaje"></dl><p class="rada" id="bezsvp" hidden>ŠVP má být od 1. září 2025 dostupný i na internetu (<a href="https://www.zakonyprolidi.cz/cs/2004-561#p5-3" target="_blank" rel="noopener">§&nbsp;5 odst.&nbsp;3 školského zákona</a>). Možná ho na webu máte jinde, než jsme hledali. Když ne, hotový nový ŠVP tam potom vyvěste.</p><p class="rada">Něco nesedí? Napište to dole do poznámky, nebo přiložte správný dokument.</p></div>
     <div><label class="p" for="ico">IČO školky *</label><input id="ico" required inputmode="numeric" maxlength="10" placeholder="8 číslic"></div>
     <div><label class="p" for="reditelka">Vaše jméno *</label><input id="reditelka" required maxlength="120" autocomplete="name"></div>
     <div class="cele"><label class="p" for="email">E-mail pro doručení *</label><input id="email" name="email" type="email" required maxlength="120" autocomplete="off" list="emaily"><datalist id="emaily"></datalist><div id="volby" class="volby" hidden></div><p class="rada">Dokumenty posíláme jen na e-mail uvedený na webu školky.</p></div>
