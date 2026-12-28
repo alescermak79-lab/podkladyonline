@@ -1,0 +1,142 @@
+{
+  const $ = i => document.getElementById(i), f = $("f"), ZKOUSKA = !NASTAVENI.kam, KLIC = "svp-rozepsano";
+  const POLE = ["web", "ico", "email", "reditelka", "zmeny"];
+
+  // rozepsaný formulář zůstane v prohlížeči, dokud se neodešle
+  const uloz = () => { try { sessionStorage.setItem(KLIC, JSON.stringify(Object.fromEntries(POLE.map(p => [p, $(p).value])))); } catch {} };
+  try { const d = JSON.parse(sessionStorage.getItem(KLIC) || "{}"); POLE.forEach(p => { if (d[p]) $(p).value = d[p]; }); } catch {}
+  f.addEventListener("input", uloz);
+
+  let nalez = null;
+  const rucne = new Set(), PREDVYPLNENE = ["ico", "reditelka", "email"];
+  PREDVYPLNENE.forEach(p => $(p).addEventListener("input", () => { rucne.add(p); }));
+  const predvypln = (p, v) => { if (v && !rucne.has(p)) { $(p).value = v; over(p); } };
+  const vycisti = () => PREDVYPLNENE.forEach(p => {
+    if (p === "reditelka" && rucne.has(p)) return;
+    rucne.delete(p); $(p).value = ""; $(p).removeAttribute("aria-invalid"); $(p + "-chyba")?.remove();
+  });
+  const nabidniEmaily = seznam => {
+    $("volby").textContent = ""; $("volby").hidden = seznam.length < 2; $("emaily").textContent = "";
+    seznam.forEach(e => {
+      const o = document.createElement("option"); o.value = e; $("emaily").append(o);
+      const b = document.createElement("button"); b.type = "button"; b.textContent = e;
+      b.addEventListener("click", () => { $("email").value = e; over("email"); oznac(); uloz(); });
+      $("volby").append(b);
+    });
+    oznac();
+  };
+  const oznac = () => [...$("volby").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === $("email").value.trim().toLowerCase()));
+  $("email").addEventListener("input", oznac);
+
+  const icoOk = v => {
+    if (!/^\d{8}$/.test(v)) return false;
+    const s = [...v.slice(0, 7)].reduce((a, c, i) => a + c * (8 - i), 0);
+    return (11 - s % 11) % 10 === +v[7];
+  };
+  const kontrola = {
+    web: v => /^(https?:\/\/)?([\p{L}\d-]+\.)+[a-z]{2,}([\/?#]\S*)?$/iu.test(v.trim()) ? "" : "Zkontrolujte adresu webu, třeba www.vaseskolka.cz.",
+    ico: v => icoOk(v.replace(/\s/g, "")) ? "" : "Zkontrolujte IČO. Má 8 číslic a tohle nesedí.",
+    reditelka: v => v.trim() ? "" : "Vyplňte jméno.",
+    email: v => {
+      v = v.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) return "Vyplňte celou e-mailovou adresu, třeba skolka@obec.cz.";
+      if (nalez?.emaily?.length && !nalez.emaily.includes(v)) return "Tahle adresa není na webu školky. Vyberte jednu z nalezených.";
+      return "";
+    },
+    soubor: () => {
+      const s = $("soubor").files[0];
+      if (!s) return nalez && !nalez.svp ? "Na webu jsme ŠVP nenašli. Přiložte ho prosím." : "";
+      if (!/\.(pdf|docx)$/i.test(s.name)) return "Soubor musí být Word (.docx) nebo PDF. Starší .doc uložte ve Wordu jako .docx.";
+      if (s.size > 9 * 1048576) return "Soubor má víc než 9 MB. Uložte ho bez obrázků nebo zmenšete PDF.";
+      return "";
+    },
+    podminky: () => $("podminky").checked ? "" : "Bez souhlasu s podmínkami nejde objednat."
+  };
+  const over = i => {
+    const e = $(i), t = kontrola[i](e.value), id = i + "-chyba";
+    let p = $(id);
+    e.setAttribute("aria-invalid", !!t);
+    if (!t) { p?.remove(); e.removeAttribute("aria-describedby"); return true; }
+    if (!p) { p = document.createElement("p"); p.id = id; p.className = "chyba"; (e.closest("label") || e).after(p); }
+    p.textContent = t; e.setAttribute("aria-describedby", id);
+    return false;
+  };
+  Object.keys(kontrola).forEach(i => $(i).addEventListener("change", () => setTimeout(over, 350, i)));   // až po dokončení kliknutí, aby se stránka neposunula
+
+  // načtení údajů z webu školky; když se nepovede, formulář jde vyplnit ručně
+  let nactenyWeb = "", bezi = null;
+  const UKAZKA = { ok: true, je_skolka: true, reditelka: "", emaily: ["reditelka@skolka-ukazka.cz", "info@skolka-ukazka.cz"], skola: { ico: "", nazev: "Mateřská škola Pod Kaštanem (ukázka)", sidlo: "Zahradní 1, Vzorová" }, svp: { nazev: "ŠVP Celý rok pod kaštanem", url: "" } };
+  let posledni = "";
+  const hlas = t => { $("nacteni").textContent = t; };
+  const radek = (co, hodnota, chybi, url) => {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = co;
+    if (!hodnota) { dd.textContent = chybi; dd.className = "chybi"; }
+    else if (/^https?:\/\//.test(url || "")) { const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = hodnota; dd.append(a); }
+    else dd.textContent = hodnota;
+    $("udaje").append(dt, dd);
+  };
+  const nacti = async () => {
+    const w = $("web").value.trim();
+    if (!over("web") || w === nactenyWeb) return;
+    bezi?.abort(); const muj = bezi = new AbortController(), stop = setTimeout(() => muj.abort(), 75000);
+    if (w !== posledni) vycisti();
+    posledni = nactenyWeb = w; nalez = null; nabidniEmaily([]); $("nalez").hidden = true; $("nacist").disabled = true; $("nacist").textContent = "Načítám…";
+    hlas("Procházíme web školky a hledáme ŠVP. Trvá to asi půl minuty, pak údaje jen potvrdíte.");
+    let d = null;
+    try {
+      if (NASTAVENI.nacitani) d = await (await fetch(NASTAVENI.nacitani + "?web=" + encodeURIComponent(w), { signal: muj.signal })).json();
+      else { await new Promise(r => setTimeout(r, 1200)); d = UKAZKA; }
+    } catch {}
+    clearTimeout(stop);
+    if (muj !== bezi) return;
+    $("nacist").disabled = false; $("nacist").textContent = "Načíst znovu"; bezi = null;
+    if (!d?.ok || !d.je_skolka) {
+      nactenyWeb = "";
+      hlas(d?.ok ? "Tohle nevypadá jako web mateřské školy. Zkontrolujte adresu." : "Web se teď nepodařilo načíst. Vyplňte IČO, jméno a e-mail, o ostatní se postaráme.");
+      return;
+    }
+    nalez = d; $("udaje").textContent = "";
+    radek("Školka", d.skola?.nazev, "nenašli jsme, doplníme podle IČO");
+    radek("Sídlo", d.skola?.sidlo, "nenašli jsme, doplníme podle IČO");
+    radek("Ředitelka", d.reditelka, "nenašli jsme");
+    radek("E-mail", d.emaily?.[0], "na webu jsme ho nenašli, před odesláním dokumentů ho ověříme");
+    radek("Stávající ŠVP", d.svp?.nazev, "na webu jsme ho nenašli, přiložte ho prosím níže", d.svp?.url);
+    predvypln("ico", d.skola?.ico); predvypln("reditelka", d.reditelka); predvypln("email", d.emaily?.[0]);
+    nabidniEmaily(d.emaily || []);
+    if (!d.svp) $("soubor").closest("details").open = true;
+    $("nalez").hidden = false; uloz();
+    hlas(NASTAVENI.nacitani ? "Hotovo. Zkontrolujte prosím údaje." : "Ukázka: takhle budou vypadat načtené údaje.");
+  };
+  $("nacist").addEventListener("click", () => { nactenyWeb = ""; nacti(); });
+  $("web").addEventListener("change", nacti);
+  $("web").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); nacti(); } });
+
+  const skryte = (n, v) => { const i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = v; i.dataset.dopl = 1; f.append(i); };
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const spatne = Object.keys(kontrola).filter(i => !over(i));
+    if (spatne.includes("soubor")) $("soubor").closest("details").open = true;
+    if (spatne.length) { $(spatne[0]).focus(); return; }
+    if ($("med").value) return;
+    const d = Object.fromEntries(POLE.map(p => [p, $(p).value.trim()]));
+    d.ico = d.ico.replace(/\s/g, ""); if (!/^https?:/i.test(d.web)) d.web = "https://" + d.web; d.podminky = "2026-12-28"; if (nalez?.svp?.url && $("web").value.trim() === nactenyWeb) d.svp_url = nalez.svp.url; d.odeslano = new Date().toISOString();
+    const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d))));
+    if (ZKOUSKA) {
+      $("stav").hidden = false;
+      $("stav").textContent = "Formulář je vyplněný správně. Tohle je zkušební verze, takže se nic neodeslalo.";
+      $("stav").scrollIntoView({ block: "center" });
+      window.__data = b; return;
+    }
+    f.querySelectorAll("[data-dopl]").forEach(x => x.remove());
+    f.action = NASTAVENI.kam;
+    skryte("_subject", "Podklady ŠVP: " + d.web.replace(/^https?:\/\//i, "")); skryte("_template", "box"); skryte("_captcha", "false");
+    skryte("_next", new URL("dekujeme.html", location.href).href);
+    skryte("skolka", d.web + ", IČO " + d.ico + ", " + d.reditelka);
+    skryte("data", "SVPDATA:" + b + ":KONEC");
+    $("odeslat").disabled = true; $("odeslat").textContent = "Odesíláme…";
+    try { sessionStorage.removeItem(KLIC); } catch {}
+    f.submit();
+  });
+  addEventListener("pageshow", () => { $("odeslat").disabled = false; $("odeslat").textContent = "Objednat s povinností platby"; });
+}
