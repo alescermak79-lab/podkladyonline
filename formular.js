@@ -37,7 +37,7 @@
         el("small", { textContent: vse ? "výhodněji než jednotlivě" : "výhodněji než jednotlivě, až bude hotový školní řád" })),
         el("span", { className: vse ? "ano" : "ne", textContent: kc(NASTAVENI.komplet) })));
     }
-    $("vyber").addEventListener("change", () => { prepocti(); over("produkty"); });
+    $("vyber").addEventListener("change", () => { prepocti(); over("produkty"); if ($("soubor-chyba")) over("soubor"); });
     prepocti();
   }
 
