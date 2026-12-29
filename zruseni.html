@@ -13,14 +13,10 @@
 <body>
 <main class="doc"><nav class="cesta" aria-label="Kde jste"><a href="index.html">Úvod</a> / Zrušení objednávky</nav><h1>Zrušení objednávky</h1>
 <p>Když vám podklady nevyhovují, do 14 dnů od dodání fakturu zrušíme a nic neplatíte. Stačí vyplnit web školky a e-mail.</p>
-<p>Otázky pod tím jsou dobrovolné. Pomůžou nám podklady zlepšit. Pokud by stačila úprava, napište co, a opravíme to zdarma.</p>
+<p>Otázky pod tím jsou dobrovolné. Pomůžou nám podklady zlepšit.</p>
 <form class="zr" id="z" method="POST" novalidate>
   <div><label class="p" for="web">Web školky nebo číslo zakázky *</label><input id="web" name="skolka" type="text" required maxlength="200" placeholder="www.vaseskolka.cz"></div>
   <div><label class="p" for="email">Váš e-mail *</label><input id="email" name="email" type="email" required maxlength="120" autocomplete="email"><p class="rada">Na něj pošleme potvrzení, že je faktura zrušená.</p></div>
-  <fieldset><legend>Co chcete udělat?</legend>
-    <label class="v"><input type="radio" name="co" value="Zrušit objednávku" checked><span>Zrušit objednávku a fakturu</span></label>
-    <label class="v"><input type="radio" name="co" value="Raději úpravu zdarma"><span>Raději chci podklady zdarma upravit</span></label>
-  </fieldset>
   <fieldset><legend>Co vám nevyhovovalo? (dobrovolné)</legend>
     <label class="v"><input type="checkbox" name="duvod" value="Příliš mnoho míst k doplnění"><span>Zbylo příliš mnoho míst k doplnění</span></label>
     <label class="v"><input type="checkbox" name="duvod" value="Neodpovídá naší školce"><span>Text neodpovídá naší školce</span></label>
@@ -32,7 +28,7 @@
   <div><label class="p" for="zmena">Co bychom museli udělat jinak, abyste si podklady nechali? (dobrovolné)</label><textarea id="zmena" name="co_zmenit" maxlength="2000"></textarea></div>
   <input type="text" name="_honey" id="med" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
   <p class="chyba" id="chyba" role="alert" hidden></p>
-  <div><button class="btn" id="odeslat">Odeslat</button></div>
+  <div><button class="btn" id="odeslat">Zrušit objednávku</button></div>
 </form>
 <noscript><p>Formulář potřebuje zapnutý JavaScript. Stejně dobře stačí napsat na info@podklady-online.cz.</p></noscript>
 </main>
@@ -50,12 +46,12 @@
     if ($("med").value) return;
     const s = (n, v) => { const i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = v; f.append(i); };
     f.action = NASTAVENI.kam;
-    s("_subject", (f.co.value === "Zrušit objednávku" ? "Zrušení objednávky: " : "Žádost o úpravu: ") + web);
+    s("_subject", "Zrušení objednávky: " + web);
     s("_template", "box"); s("_captcha", "false"); s("_next", new URL("zruseni-odeslano.html", location.href).href);
     $("odeslat").disabled = true; $("odeslat").textContent = "Odesíláme…";
     f.submit();
   });
-  addEventListener("pageshow", () => { $("odeslat").disabled = false; $("odeslat").textContent = "Odeslat"; });
+  addEventListener("pageshow", () => { $("odeslat").disabled = false; $("odeslat").textContent = "Zrušit objednávku"; });
 }
 </script>
 <script src="mereni.js?v=20261229c"></script>
