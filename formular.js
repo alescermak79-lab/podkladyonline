@@ -176,7 +176,7 @@
     $("stary").hidden = !st.length;
     $("stary").textContent = st.length ? "Podle názvu nebo adresy vypadá na starší dokument: " + st.map(([n, r]) => n + " (rok " + r + ")").join(", ") + ". Jestli pořád platí, je to v pořádku. Když máte novější, přiložte ho prosím níže." : "";
     if (st.length) $("soubor").closest("details").open = true;
-    $("nalez").hidden = false; uloz();
+    $("nalez").hidden = false; uloz(); window.zmer?.("nacteni_webu", { svp: d.svp ? "ano" : "ne", rad: d.rad ? "ano" : "ne" });
     hlas(NASTAVENI.nacitani ? "Hotovo. Zkontrolujte prosím údaje." : "Ukázka: takhle budou vypadat načtené údaje.");
   };
   $("nacist").addEventListener("click", () => { nactenyWeb = ""; nacti(); });
@@ -214,7 +214,7 @@
     skryte("skolka", d.web + ", IČO " + d.ico + ", " + d.reditelka);
     skryte("data", "SVPDATA:" + b + ":KONEC");
     $("odeslat").disabled = true; $("odeslat").textContent = "Odesíláme…";
-    try { sessionStorage.removeItem(KLIC); } catch {}
+    try { sessionStorage.removeItem(KLIC); sessionStorage.setItem("objednano", JSON.stringify({ cena: d.cena, dokumenty: d.produkty.join("+") })); } catch {}
     f.submit();
   });
   addEventListener("pageshow", () => { $("odeslat").disabled = false; $("odeslat").textContent = "Objednat"; });
