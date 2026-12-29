@@ -23,6 +23,11 @@
   const prepocti = () => {
     const s = cenaCelkem();
     $("ucinnost-pole").hidden = !vybrane().includes("svp");
+    const vsechny = PRODUKTY.reduce((a, p) => a + p.cena, 0), kolik = vybrane().length;
+    if (NASTAVENI.komplet && PRODUKTY.every(p => p.stav === "objednat")) {
+      $("komplet").hidden = false;
+      $("komplet").textContent = kolik === PRODUKTY.length ? "Všechny dohromady " + kc(NASTAVENI.komplet) + ", ušetříte " + kc(vsechny - NASTAVENI.komplet) + "." : "Všechny tři dohromady stojí " + kc(NASTAVENI.komplet) + " místo " + kc(vsechny) + ".";
+    }
     $("celkem").textContent = s ? kc(s) + " včetně DPH." : "Vyberte aspoň jeden dokument.";
   };
   if (PRODUKTY.length) {
@@ -137,17 +142,17 @@
   const nacti = async () => {
     const w = $("web").value.trim();
     if (!over("web") || w === nactenyWeb) return;
-    bezi?.abort(); const muj = bezi = new AbortController(), stop = setTimeout(() => muj.abort(), 75000);
+    bezi?.abort(); const muj = bezi = new AbortController(), stop = setTimeout(() => muj.abort(), 120000), dlouho = setTimeout(() => { if (muj === bezi) hlas("Ještě pracujeme, web školky odpovídá pomalu. Zatím můžete vybrat dokumenty níže."); }, 25000);
     $("stary").hidden = true;
     if (w !== posledni) vycisti();
     posledni = nactenyWeb = w; nalez = null; nabidniEmaily([]); $("nalez").hidden = true; $("nacist").disabled = true; $("nacist").textContent = "Načítám…";
-    hlas("Procházíme web školky a hledáme ŠVP. Trvá to asi půl minuty, pak údaje jen potvrdíte.");
+    hlas("Procházíme web školky a hledáme ŠVP. Může to trvat i minutu, pak údaje jen potvrdíte.");
     let d = null;
     try {
       if (NASTAVENI.nacitani) d = await (await fetch(NASTAVENI.nacitani + "?web=" + encodeURIComponent(w), { signal: muj.signal })).json();
       else { await new Promise(r => setTimeout(r, 1200)); d = UKAZKA; }
     } catch {}
-    clearTimeout(stop);
+    clearTimeout(stop); clearTimeout(dlouho);
     if (muj !== bezi) return;
     $("nacist").disabled = false; $("nacist").textContent = "Načíst znovu"; bezi = null;
     if (!d?.ok || !d.je_skolka) {
@@ -189,7 +194,7 @@
   const skryte = (n, v) => { const i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = v; i.dataset.dopl = 1; f.append(i); };
   f.addEventListener("submit", e => {
     e.preventDefault();
-    const spatne = Object.keys(kontrola).filter(i => !over(i));
+    const spatne = Object.keys(kontrola).filter(i => !over(i)).sort((a, b) => $(a).compareDocumentPosition($(b)) & 4 ? -1 : 1);
     if (spatne.includes("soubor") || spatne.includes("soubor2")) $("soubor").closest("details").open = true;
     if (spatne.length) { $(spatne[0]).focus(); return; }
     if ($("med").value) return;

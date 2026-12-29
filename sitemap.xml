@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://podklady-online.cz/</loc></url>
-<url><loc>https://podklady-online.cz/podminky.html</loc></url>
-<url><loc>https://podklady-online.cz/ochrana-udaju.html</loc></url>
+<url><loc>https://podklady-online.cz/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://podklady-online.cz/svp-podle-noveho-rvp-pv.html</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://podklady-online.cz/skolni-rad-ms.html</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://podklady-online.cz/povinne-zverejnovane-informace-skolky.html</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://podklady-online.cz/podminky.html</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://podklady-online.cz/ochrana-udaju.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
