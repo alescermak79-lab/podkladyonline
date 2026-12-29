@@ -1,5 +1,6 @@
 {
   const $ = i => document.getElementById(i), f = $("f"), ZKOUSKA = !NASTAVENI.kam, KLIC = "svp-rozepsano";
+  let pomalu = 0;
   const POLE = ["web", "ico", "email", "reditelka", "zmeny", "ucinnost"];
 
   // rozepsaný formulář zůstane v prohlížeči, dokud se neodešle
@@ -215,7 +216,8 @@
     skryte("data", "SVPDATA:" + b + ":KONEC");
     $("odeslat").disabled = true; $("odeslat").textContent = "Odesíláme…";
     try { sessionStorage.removeItem(KLIC); sessionStorage.setItem("objednano", JSON.stringify({ cena: d.cena, dokumenty: d.produkty.join("+") })); } catch {}
+    pomalu = setTimeout(() => { $("stav").hidden = false; $("stav").textContent = "Objednávka se odesílá, může to trvat i pár minut. Nechte prosím stránku otevřenou, nemusíte nic posílat znovu."; $("stav").scrollIntoView({ block: "center" }); }, 6000);
     f.submit();
   });
-  addEventListener("pageshow", () => { $("odeslat").disabled = false; $("odeslat").textContent = "Objednat"; });
+  addEventListener("pageshow", () => { clearTimeout(pomalu); $("odeslat").disabled = false; $("odeslat").textContent = "Objednat"; });
 }
