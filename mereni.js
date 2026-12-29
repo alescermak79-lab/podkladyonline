@@ -10,7 +10,11 @@
     if (bezi) return; bezi = true;
     gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
     gtag("js", new Date());
-    gtag("config", ID, { cookie_expires: 395 * 86400, allow_google_signals: false, allow_ad_personalization_signals: false });
+    // z adresy posíláme jen značky kampaní, ne třeba ?z= s webem školky
+    const cista = new URL(location.origin + location.pathname);
+    new URLSearchParams(location.search).forEach((v, k) => { if (/^(utm_\w+|gclid)$/.test(k)) cista.searchParams.set(k, v); });
+    let odkud = document.referrer; try { const r = new URL(odkud); odkud = r.origin + r.pathname; } catch {}
+    gtag("config", ID, { page_location: cista.href, page_referrer: odkud, cookie_expires: 395 * 86400, allow_google_signals: false, allow_ad_personalization_signals: false });
     const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.append(s);
     if (/\/dekujeme(\.html)?$/.test(location.pathname)) {   // jedna odeslaná objednávka = jedna událost, obnovení stránky se nepočítá
       let c = null; try { c = JSON.parse(sessionStorage.getItem("objednano") || "null"); sessionStorage.removeItem("objednano"); } catch {}
