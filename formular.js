@@ -48,6 +48,8 @@
     prepocti();
   }
 
+  $("ucinnost").min = new Date().toISOString().slice(0, 10);
+
   let nalez = null;
   const rucne = new Set(), PREDVYPLNENE = ["ico", "reditelka", "email"];
   PREDVYPLNENE.forEach(p => $(p).addEventListener("input", () => { rucne.add(p); }));
@@ -117,6 +119,12 @@
   let nactenyWeb = "", bezi = null;
   const UKAZKA = { ok: true, je_skolka: true, reditelka: "", emaily: ["reditelka@skolka-ukazka.cz", "info@skolka-ukazka.cz"], skola: { ico: "", nazev: "Mateřská škola Pod Kaštanem (ukázka)", sidlo: "Zahradní 1, Vzorová" }, svp: { nazev: "ŠVP Celý rok pod kaštanem", url: "" } };
   let posledni = "";
+  // z názvu a adresy dokumentu poznáme, že je starší; jen upozorníme, může pořád platit
+  const starsi = d => {
+    const roky = ((d?.nazev || "") + " " + (d?.url || "")).match(/(?<!\d)20[0-3]\d(?!\d)/g) || [];
+    const r = Math.max(0, ...roky.map(Number));
+    return r && r < new Date().getFullYear() - 2 ? r : 0;
+  };
   const hlas = t => { $("nacteni").textContent = t; };
   const radek = (co, hodnota, chybi, url) => {
     const dt = document.createElement("dt"), dd = document.createElement("dd");
@@ -130,6 +138,7 @@
     const w = $("web").value.trim();
     if (!over("web") || w === nactenyWeb) return;
     bezi?.abort(); const muj = bezi = new AbortController(), stop = setTimeout(() => muj.abort(), 75000);
+    $("stary").hidden = true;
     if (w !== posledni) vycisti();
     posledni = nactenyWeb = w; nalez = null; nabidniEmaily([]); $("nalez").hidden = true; $("nacist").disabled = true; $("nacist").textContent = "Načítám…";
     hlas("Procházíme web školky a hledáme ŠVP. Trvá to asi půl minuty, pak údaje jen potvrdíte.");
@@ -158,6 +167,10 @@
     nabidniEmaily(d.emaily || []);
     if (!d.svp) $("soubor").closest("details").open = true;
     $("bezsvp").hidden = !!d.svp; radChybi();
+    const st = [["ŠVP", d.svp], ["školní řád", d.rad]].map(([n, x]) => [n, starsi(x)]).filter(x => x[1]);
+    $("stary").hidden = !st.length;
+    $("stary").textContent = st.length ? "Podle názvu nebo adresy vypadá na starší dokument: " + st.map(([n, r]) => n + " (rok " + r + ")").join(", ") + ". Jestli pořád platí, je to v pořádku. Když máte novější, přiložte ho prosím níže." : "";
+    if (st.length) $("soubor").closest("details").open = true;
     $("nalez").hidden = false; uloz();
     hlas(NASTAVENI.nacitani ? "Hotovo. Zkontrolujte prosím údaje." : "Ukázka: takhle budou vypadat načtené údaje.");
   };
